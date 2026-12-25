@@ -29,9 +29,9 @@ class Student:
             return "Fail"
     def students_report(self):
         print(f"Id : {self.id}")
-        print(f"Full name : {self.id}")
-        print(f"Age : {self.id}")
-        print(f"Mjor : {self.id}")
+        print(f"Full name : {self.name}")
+        print(f"Age : {self.age}")
+        print(f"Mjor : {self.major}")
         print(f"Average score : {Student.calculate_avgearge_student_score(self)}")  # you notice 'Student' before the function calculate_avgearge_student_score ..
                                                                                     # it is the name of the class ...
                                                                                     # i put it because there is no an object of Student YET !!
