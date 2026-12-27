@@ -91,14 +91,31 @@ class ClassA:
             print(f"No student with the name : {s_name} in the  management system")
 
 
-class_a = ClassA("Programming") ## the class_A object , we want just one , and many for class of Student
+            ## ------------------------------- The First Chalenge -------------------------------
 
+
+
+    def remove_student(self):
+        name = input("Enter the student's name you want to remove :") ## enter the name of a student alredy created in self.students
+        for student in self.students: ## searching for a student
+            if student.name == name:   ## we find the student 
+                self.students.remove(student)   ## this for removing the student ... notice that we removed the whole object from self.students !!!
+                print("Done")
+                break  ## stop the loop because we find our target 
+        else:
+            print(f"No student with name : {name}")  # if the loop did not stop .. so after the loop 'for' exited the list : self.students
+                                                      # with no removing the object .. so there is no student with the name ...  that's it 
+
+
+
+class_a = ClassA("Programming") ## the class_A object , we want just one , and many for class of Student
 
 # the choices :
 print("1.creat_and_add_sudent")
 print("2.add_grade_for_a_student")
 print("3.remove_student_from_the_class")
 print("4.show_students_who_passed")
+print("5.remove_a_student_by_name")
 
 while True:
     c = int(input("Enter your choice for the above choices, enter just number to make it easy :"))
@@ -110,7 +127,8 @@ while True:
         class_a.show_sudent_report()
     elif c == 4:
         class_a.show_students_who_passed()
-
+    elif c == 5:
+        class_a.remove_student()
 
 
 # that's it !! 
